@@ -1,13 +1,13 @@
 /* ============================================================
    MTM6201 | Week 6 Exercise
-   Nom de l'étudiant : [Ton Nom Ici]
+   Student Name: [Your Name Here]
    
-   Remplacement de tous les blancs par les bons sélecteurs/valeurs.
-   Le fichier index.html n'a pas été touché.
+   Replacing all blanks with the correct selectors/values.
+   The index.html file has not been modified.
    ============================================================ */
 
 
-/* RESET DE BASE */
+/* BASE RESET */
 
 *, *::before, *::after { 
   box-sizing: border-box; 
@@ -39,10 +39,10 @@ a {
 }
 
 
-/* TÂCHE 1 — Jetons de conception (Custom Properties) */
+/* TASK 1 — Design Tokens (Custom Properties) */
 
 :root {
-  /* Couleurs issues du tableau des jetons */
+  /* Colors from the token table */
   --color-black: #0a0a0a;
   --color-pink: #ff3ea5;
   --color-lime: #aaff00;
@@ -52,17 +52,17 @@ a {
   --color-text: #ffffff;
   --color-bg: #0a0a0a;
   
-  /* Polices de caractères */
+  /* Typography */
   --font-display: 'Bebas Neue', Impact, sans-serif;
   --font-body: 'Plus Jakarta Sans', sans-serif;
   
-  /* Layout et structure */
+  /* Layout & Structure */
   --sidebar-w: 380px;
   --gap: 3rem;
   --radius: 4px;
 }
 
-/* Application des variables sur le body */
+/* Applying variables to the body element */
 body {
   font-family: var(--font-body);
   color: var(--color-text);
@@ -101,8 +101,8 @@ body {
 }
 
 
-/* TÂCHE 2 — Combinateur de descendants */
-/* Cible uniquement les liens a qui sont dans le bloc .site-nav */
+/* TASK 2 — Descendant Combinator */
+/* Targets only the anchor links inside the .site-nav block */
 
 .site-nav a {
   font-size: 0.875rem;
@@ -131,8 +131,8 @@ body {
 }
 
 
-/* TÂCHE 3 — Sélecteur d'attributs */
-/* Style pour l'élément actif de la nav (Schedule) */
+/* TASK 3 — Attribute Selector */
+/* Styling for the active navigation item (Schedule) */
 
 .site-nav a[aria-current="page"] {
   color: var(--color-lime);
@@ -234,7 +234,7 @@ body {
 }
 
 
-/* LINEUP (GRILLE DES ARTISTES) */
+/* LINEUP (ARTIST GRID) */
 
 .lineup {
   background-color: var(--color-black);
@@ -307,8 +307,8 @@ body {
 }
 
 
-/* TÂCHE 8 — Utilisation de :has() */
-/* Permet de modifier le style de la carte si elle contient un headliner-badge */
+/* TASK 8 — Using :has() */
+/* Modifies the card layout/colors only if it contains a .headliner-badge */
 
 .artist-card:has(.headliner-badge) {
   background-color: var(--color-pink);
@@ -332,7 +332,7 @@ body {
 }
 
 
-/* SCHEDULE (HORAIRE) */
+/* SCHEDULE */
 
 .schedule {
   background-color: #111;
@@ -379,15 +379,15 @@ body {
 }
 
 
-/* TÂCHE 7 — Pseudo-classe structurelle :nth-child */
-/* Alterne la couleur de fond d'un élément sur deux (les pairs) */
+/* TASK 7 — Structural Pseudo-class :nth-child */
+/* Alternates background color on every even list item */
 
 .schedule-item:nth-child(even) {
   background-color: rgba(255, 255, 255, 0.03);
 }
 
 
-/* SECTION CITATION */
+/* QUOTE SECTION */
 
 .quote-section {
   background-color: var(--color-purple);
@@ -423,8 +423,8 @@ body {
 }
 
 
-/* TÂCHE 5 — Le pseudo-élément ::before */
-/* Ajout du gros guillemet décoratif en utilisant l'Unicode demandé */
+/* TASK 5 — The ::before Pseudo-element */
+/* Adds a large decorative quotation mark using the requested Unicode character */
 
 .festival-quote::before {
   content: "\201C";
@@ -438,7 +438,7 @@ body {
 }
 
 
-/* SECTION D'INFORMATIONS */
+/* INFO SECTION */
 
 .info-section {
   position: relative;
@@ -479,9 +479,9 @@ body {
 }
 
 
-/* TÂCHE 4 — Sélecteurs d'attributs avancés (4a, 4b, 4c) */
+/* TASK 4 — Advanced Attribute Selectors (4a, 4b, 4c) */
 
-/* Liens externes (commencent par https) */
+/* External links (starting with https) */
 .info-links a[href^="https"] {
   color: var(--color-lime);
   font-weight: 500;
@@ -492,13 +492,13 @@ body {
   text-underline-offset: 3px;
 }
 
-/* Fichiers téléchargements (finissent par .pdf) */
+/* File downloads (ending with .pdf) */
 .info-links a[href$=".pdf"] {
   color: rgba(255, 255, 255, 0.35);
   font-style: italic;
 }
 
-/* Liens e-mail (commencent par mailto) */
+/* Email links (starting with mailto) */
 .info-links a[href^="mailto"] {
   color: var(--color-sky);
   font-weight: 500;
@@ -509,8 +509,8 @@ body {
 }
 
 
-/* TÂCHE 6 — Style de lettrine avec ::first-letter */
-/* Style la première lettre du tout premier paragraphe */
+/* TASK 6 — Drop Cap Layout with ::first-letter */
+/* Styles the first letter of the very first paragraph element */
 
 .info-text p:first-of-type::first-letter {
   font-family: var(--font-display);
@@ -522,7 +522,7 @@ body {
 }
 
 
-/* TÂCHE 10 — Alignement dynamique avec calc() */
+/* TASK 10 — Dynamic Sizing with calc() */
 
 .info-inner {
   display: flex;
@@ -535,13 +535,13 @@ body {
   flex-shrink: 0;
 }
 
-/* Calcul de l'espace dispo restant pour le formulaire */
+/* Calculate remaining available layout space for the form element */
 .newsletter-form {
   width: calc(100% - var(--sidebar-w) - var(--gap));
 }
 
 
-/* FORMULAIRE NEWSLETTER */
+/* NEWSLETTER FORM */
 
 .newsletter-form {
   background-color: rgba(255, 255, 255, 0.06);
@@ -611,8 +611,8 @@ body {
 }
 
 
-/* TÂCHE 9 — Accessibilité clavier via :focus-visible */
-/* Bague verte uniquement lors d'une navigation au clavier (Tab) */
+/* TASK 9 — Keyboard Accessibility via :focus-visible */
+/* Distinct green focus ring applied only during keyboard (Tab) navigation */
 
 .submit-btn:focus-visible {
   outline: 3px solid var(--color-lime);
@@ -628,7 +628,7 @@ body {
 }
 
 
-/* FOOTER (PIED DE PAGE) */
+/* FOOTER */
 
 .site-footer {
   background-color: var(--color-black);
